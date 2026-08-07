@@ -40,6 +40,10 @@ There is no self-service signup. `db:seed` creates the only accounts:
 The database file defaults to `data/incident-tracker.db`; override with
 `DATABASE_URL`.
 
+Cookie sessions use a development-only secret when running locally. Set
+`SESSION_SECRET` to a private value of at least 32 characters in production;
+the app refuses to authenticate there without one.
+
 ## Layout
 
 ```
