@@ -4,7 +4,7 @@ import { sql } from "drizzle-orm";
 import { getDb } from "~/db/client";
 import { users } from "~/db/schema";
 
-export type Health = { ok: true; userCount: number };
+export type Health = { ok: boolean; userCount: number };
 
 /**
  * Proves the server-function seam and the database behind it are both live.

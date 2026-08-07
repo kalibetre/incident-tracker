@@ -25,11 +25,8 @@ export const seedAccounts = [
 ] as const satisfies ReadonlyArray<SeedAccount>;
 
 /** Inserts the seed accounts, leaving any that already exist untouched. */
-export async function seedUsers(
-  db: Db,
-  accounts: ReadonlyArray<SeedAccount> = seedAccounts,
-) {
-  for (const account of accounts) {
+export async function seedUsers(db: Db) {
+  for (const account of seedAccounts) {
     const existing = await db
       .select({ id: users.id })
       .from(users)

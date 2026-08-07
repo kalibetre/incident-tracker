@@ -7,13 +7,10 @@ import { afterAll, beforeAll, beforeEach } from "vitest";
 
 import { createDb, migrateDb, setDb, type Db } from "~/db/client";
 
-/** Cleared between tests. Order matters — children before parents. */
-const tablesToClear = ["incidents", "users"] as const;
-
 /**
  * Gives the calling test file its own real SQLite database, migrated to the
  * current schema and wiped between tests, and points the application's
- * `getDb()` at it so server functions under test hit it directly.
+ * `getDb()` at it so operations under test hit it directly.
  *
  * Call once at the top of a `describe` (or file); use the returned accessor to
  * reach the database for arranging fixtures.
@@ -42,10 +39,23 @@ export function useTestDb(): () => Db {
   return () => handle.db;
 }
 
-/** Empties every table and rewinds autoincrement counters. */
-export function resetDb(db: Db) {
-  for (const table of tablesToClear) {
-    db.run(sql.raw(`DELETE FROM ${table}`));
-  }
-  db.run(sql`DELETE FROM sqlite_sequence`);
+/**
+ * Empties every table and rewinds autoincrement counters. The table list comes
+ * from the database itself, so a new table is reset without anyone remembering
+ * to add it here.
+ */
+function resetDb(db: Db) {
+  const tables = db.all<{ name: string }>(sql`
+    SELECT name FROM sqlite_master
+    WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '__drizzle%'
+  `);
+
+  // Deferring foreign keys lets us delete in any order within one transaction.
+  db.run(sql`PRAGMA defer_foreign_keys = ON`);
+  db.transaction((tx) => {
+    for (const { name } of tables) {
+      tx.run(sql.raw(`DELETE FROM "${name}"`));
+    }
+    tx.run(sql`DELETE FROM sqlite_sequence`);
+  });
 }

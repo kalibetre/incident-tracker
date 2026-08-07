@@ -1,11 +1,9 @@
-import { resolve } from "node:path";
-
 import { defineConfig } from "vitest/config";
 
+import { alias } from "./vite.shared.ts";
+
 export default defineConfig({
-  resolve: {
-    alias: { "~": resolve(import.meta.dirname, "./src") },
-  },
+  resolve: { alias },
   test: {
     environment: "node",
     include: ["tests/**/*.test.ts"],

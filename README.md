@@ -44,7 +44,7 @@ The database file defaults to `data/incident-tracker.db`; override with
 
 ```
 src/db/          Drizzle schema, connection, migrations, seed data
-src/server/      Operations (all server behavior) + server-function wrappers
+src/server/      Operations (all request-handling behavior) + their wrappers
 src/routes/      File-based routes
 tests/           Vitest suites, run against a real throwaway SQLite database
 drizzle/         Generated SQL migrations
