@@ -12,7 +12,7 @@ function Home() {
 
   return (
     <main>
-      <h1>Incident Tracker</h1>
+      <h1>AAI Labs Incident Tracker</h1>
       <p>
         Scaffold is up. Server functions: {ok ? "ok" : "failing"}. Seeded users:{" "}
         {userCount}.
